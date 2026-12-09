@@ -1,7 +1,16 @@
-class Solution(object):
-    def twoSum(self, nums, target):
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
         n = len(nums)
+
+        freq ={}
+
         for i in range(n):
-            for j in range(i+1,n):
-                if nums[i] + nums[j] == target and i != j:
-                    return [i,j]
+
+            complement = target - nums[i]
+
+            if complement in freq:
+                return [freq[complement],i]
+
+            freq[nums[i]] = i
+
+        return [] 
